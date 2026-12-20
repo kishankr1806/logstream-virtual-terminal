@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGSTREAM 50K — Virtualized Terminal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311203b'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23d92626'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="title-block">
+        <p class="eyebrow">ZERO-JANK VIRTUALIZED LOG INSPECTOR</p>
+        <h1 class="poster-title">
+          <span class="title-navy">LOGSTREAM</span><span class="title-red">50K</span>
+        </h1>
+      </div>
+
+      <div class="header-right">
+        <div class="spark-box" title="Live errors per second (last 30s)">
+          <span class="spark-label">ERR/S</span>
+          <canvas id="sparkline" width="120" height="30" aria-label="Live error rate sparkline"></canvas>
+        </div>
+        <button type="button" id="stream-btn" class="btn primary">Pause Stream</button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Live metrics">
+      <div class="stat">
+        <span class="stat-label">Total Logs</span>
+        <strong id="stat-total" class="stat-val">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Filtered</span>
+        <strong id="stat-filtered" class="stat-val">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">DOM Nodes (.log-row)</span>
+        <strong id="stat-dom" class="stat-val">0 / 60</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Stream Rate</span>
+        <strong id="stat-rate" class="stat-val">25 / sec</strong>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter and search logs">
+      <div class="level-group" role="group" aria-label="Severity filter">
+        <button type="button" class="lvl-btn active" data-level="INFO" aria-pressed="true">INFO</button>
+        <button type="button" class="lvl-btn active" data-level="WARN" aria-pressed="true">WARN</button>
+        <button type="button" class="lvl-btn active" data-level="ERROR" aria-pressed="true">ERROR</button>
+        <button type="button" class="lvl-btn active" data-level="DEBUG" aria-pressed="true">DEBUG</button>
+      </div>
+
+      <div class="search-group">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search logs (e.g. timeout, auth-api, 502)..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search logs"
+          />
+          <button type="button" id="regex-btn" class="regex-btn" aria-pressed="false" title="Toggle Regex search">.*</button>
+        </div>
+        <span id="match-count" class="match-count" aria-live="polite">0 matches</span>
+        <button type="button" id="prev-match-btn" class="btn" disabled title="Previous match (Shift+Enter)">↑ Prev</button>
+        <button type="button" id="next-match-btn" class="btn" disabled title="Next match (Enter)">↓ Next</button>
+      </div>
+    </section>
+
+    <p id="search-error" class="search-error" role="alert" hidden></p>
+
+    <main class="terminal-wrap">
+      <div class="col-header" aria-hidden="true">
+        <span>#ID</span>
+        <span>TIMESTAMP</span>
+        <span>LEVEL</span>
+        <span>SERVICE</span>
+        <span>MESSAGE</span>
+      </div>
+
+      <div id="viewport" class="viewport" tabindex="0" role="log" aria-label="Virtualized log stream">
+        <div id="spacer" class="spacer">
+          <div id="content" class="content"></div>
+        </div>
+      </div>
+
+      <button type="button" id="jump-latest-btn" class="jump-btn" hidden>
+        ↓ Jump to Latest
+      </button>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
